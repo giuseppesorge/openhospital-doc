@@ -2354,7 +2354,7 @@ This function allows modifying data about a patient and modifying or deleting th
 To access the patient historical data function, first highlight the patient in the *_Patient Browser_* window.
 Next, press the *D[.underline]##a##ta* button. The *_Patient Data_* window is shown:
 
-image:image99.png[Patient Data,width=575,height=423]
+image:image99.png[Patient Data,width=575,height=351]
 
 The screen is divided into three areas:
 
@@ -2371,6 +2371,7 @@ The following functions are accessible from the *Buttons panel* of the window *_
 * *[.underline]##E##dit*: modify the data of an admission or an outpatient visit.
 * *[.underline]##D##elete*: delete an existing admission.
 * *[.underline]##M##alnutrition Control*: create, modify or delete malnutrition control data of a patient.
+* *Anonymi[.underline]##z##e*: irreversibly anonymize the patient (see <<anonymize-patient,8.12 Anonymize Patient>>).
 * *[.underline]##C##lose*: exit from the function *_Patient Data_* and return to the *_Patient Browser_* window.
 
 ==== 8.8.1 Modify Data of an Admission ([.underline]##E##dit)
@@ -2744,13 +2745,14 @@ image:image122.png[Patient merge sex]
 
 <<<
 
+[#anonymize-patient]
 === 8.12 Anonymize Patient
 
 Open Hospital can irreversibly anonymize a patient: the personal data is overwritten while the clinical records are
 kept, so the anonymized record can still be used for aggregate statistics.
 
-To anonymize a patient, highlight the patient in the *_Admission/Patient_* window and press the *Anonymize* button, then
-confirm the irreversible-action dialog. The personal fields then show placeholder values and saving a change to them is
+To anonymize a patient, highlight the patient in the *_Admission/Patient_* window, press the *D[.underline]##a##ta* button
+and, in the *_Patient Data_* window, press the *Anonymi[.underline]##z##e* button, then confirm the irreversible-action dialog. The personal fields then show placeholder values and saving a change to them is
 refused; the bills and the laboratory exams of the patient show the placeholder too, and the patient can no longer be
 merged.
 

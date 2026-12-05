@@ -2628,7 +2628,8 @@ values assigned on your installation.
 *Desktop GUI (Java client)*
 
 . Open the *_Admission/Patient_* window and select the patient;
-. press the *Anonymize* button (visible only with the *btnpatientanonymize* grant);
+. press the *Data* button;
+. in the *_Patient Data_* window press the *Anonymize* button (visible only with the *btnpatientanonymize* grant);
 . confirm the irreversible-action dialog.
 
 The personal fields of the record are then displayed with placeholder values, and saving a change to them is refused.
