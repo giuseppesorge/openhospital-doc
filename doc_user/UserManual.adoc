@@ -2750,8 +2750,9 @@ Open Hospital can irreversibly anonymize a patient: the personal data is overwri
 kept, so the anonymized record can still be used for aggregate statistics.
 
 To anonymize a patient, highlight the patient in the *_Admission/Patient_* window and press the *Anonymize* button, then
-confirm the irreversible-action dialog. The personal fields then show placeholder values and can no longer be edited;
-the bills and the laboratory exams of the patient show the placeholder too, and the patient can no longer be merged.
+confirm the irreversible-action dialog. The personal fields then show placeholder values and saving a change to them is
+refused; the bills and the laboratory exams of the patient show the placeholder too, and the patient can no longer be
+merged.
 
 The notes are not changed: review them by hand.
 

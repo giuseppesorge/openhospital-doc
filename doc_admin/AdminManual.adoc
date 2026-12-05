@@ -2631,7 +2631,7 @@ values assigned on your installation.
 . press the *Anonymize* button (visible only with the *btnpatientanonymize* grant);
 . confirm the irreversible-action dialog.
 
-The personal fields of the record are then displayed with placeholder values and become read-only.
+The personal fields of the record are then displayed with placeholder values, and saving a change to them is refused.
 
 *REST API*
 
