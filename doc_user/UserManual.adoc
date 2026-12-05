@@ -1,4 +1,4 @@
-= Open Hospital 1.15.0 - User's Guide
+= Open Hospital 1.15.2 - User’s Guide
 :icons: font
 :stem:
 :toc: left
@@ -9,8 +9,8 @@
 
 image:OH-splash.png[OH splash,width=390,height=298]
 
-image:by-sa.png[bysa,width=88,height=31,link="https://creativecommons.org/licenses/by-sa/4.0/"] [.small]#Informatici Senza Frontiere Onlus, 2022#
-pass:[<br>][.small]#User's Guide, &#169; 2023 by https://www.informaticisenzafrontiere.org/[Informatici Senza Frontiere Onlus]#
+image:by-sa.png[bysa,width=88,height=31,link="https://creativecommons.org/licenses/by-sa/4.0/"] [.small]#Informatici Senza Frontiere Onlus, 2026#
+pass:[<br>][.small]#User’s Guide, &#169; 2026 by https://www.informaticisenzafrontiere.org/[Informatici Senza Frontiere Onlus]#
 pass:[<br>][.small]#Policies is made available under a https://creativecommons.org/licenses/by-sa/4.0//[Creative Commons Attribution-ShareAlike 4.0] International License: https://creativecommons.org/licenses/by-sa/4.0//.#
 
 == Open Hospital
@@ -680,11 +680,11 @@ If it is not the last movement the following  *_Error_* message is shown:
 
 image:image250.png[Not last movement error]
 
-But if the row selected is the last movement this *_Question_* message is presented:
+But if the row selected is the last movement, the following dialog is presented, where a *reason* for the deletion must be entered (it is kept in the audit log of deleted movements):
 
-image:image248.png[Question]
+image:image248.png[Delete movement]
 
-Click *[.underline]##Y##es* to confirm the deletion of the last movement, otherwise click *[.underline]##N##o* to cancel the operation. After clicking the *[.underline]##Y##es* button, the system checks if the product involved in the selected movement has not been used itself in the *_Pharmaceuticals Stock [.underline]##W##ard_* (see <<pharmaceutical-stock-ward,Pharmaceuticals Stock Ward>> in this document).
+Type a reason (it is required and cannot be left empty) and click *[.underline]##Y##es* to confirm the deletion of the last movement, otherwise click *[.underline]##N##o* to cancel the operation. After confirming, the system checks if the product involved in the selected movement has not been used itself in the *_Pharmaceuticals Stock [.underline]##W##ard_* (see <<pharmaceutical-stock-ward,Pharmaceuticals Stock Ward>> in this document).
 
 If the product has been already used in a Ward, then the *_Error_* message is shown.
 
@@ -1232,6 +1232,63 @@ The delete button is used to cancel an inventory. First, highlight the inventory
 
 image:image257.png[Delete ward Inventory]
 
+[#lot-management]
+=== 4.6 Lot Management ([.underline]##L##ot Management)
+
+==== 4.6.1 Main Characteristics
+
+The _Lot Management_ feature provides a standalone view to inspect and edit the lots of a selected pharmaceutical, for the whole hospital regardless of where the medicals are stored. These are the main features:
+
+- Selection of a pharmaceutical to list all of its lots
+- Editing of the preparation date, expiring (due) date and unit cost of a lot
+- Read-only display of the lot id and of the current quantity of each lot (main store, wards and overall)
+- Detail view of the distribution of a lot within the hospital (main store and wards)
+- Lots listed in their order of creation
+
+==== 4.6.2 Functions of Lot Management
+
+To access the Lot Management feature, click on *[.underline]##L##ot Management* on the Pharmacy menu.
+
+Select a pharmaceutical from the *Pharmaceutical* drop-down at the top of the *_Lot Management_* window: the table lists all the lots of the selected medical.
+
+The search field next to the drop-down filters the pharmaceuticals by code or description; when the typed text is an existing lot id, pressing Enter (or the search button) selects the lot's pharmaceutical and highlights the lot in the table.
+
+image:image277.png[Lot Management Browser]
+
+The *_Lot Management_* window is composed of the *Pharmaceutical selector* at the top, the *Lot table* in the center and the *Buttons panel* at the bottom.
+
+The *Lot table* lists the lots newest first and identifies each lot by:
+
+* *LOT ID*: the identifier of the lot; it is read-only.
+* *PREP DATE*: the preparation date of the lot.
+* *DUE DATE*: the expiring date of the lot.
+* *UNIT COST*: the unit cost of the lot.
+* *MAIN STORE QTY*: the remaining quantity of the lot in the main store.
+* *WARDS QTY*: the remaining quantity of the lot in the wards.
+* *OVERALL QTY*: the total remaining quantity of the lot in the hospital.
+
+The *Buttons panel* has the following choices:
+
+* *[.underline]##E##dit*: this button is used to edit the selected lot.
+* *[.underline]##D##istribution*: this button is used to show how the selected lot is distributed within the hospital.
+* *[.underline]##C##lose*: this button is used to close the window.
+
+===== 4.6.2.1 Edit Lot ([.underline]##E##dit)
+
+To edit a lot, highlight it in the *Lot table* and click the *[.underline]##E##dit* button in the *Buttons panel*. The *_Edit Lot_* window is shown:
+
+image:image278.png[Edit Lot]
+
+The pharmaceutical, the lot ID and the overall quantity are read-only. The *Prep Date*, the *Due Date* and the *Unit Cost* can be modified. Click the *[.underline]##O##K* button to save the changes: the due date cannot be before the preparation date, and the cost cannot be negative.
+
+===== 4.6.2.2 Lot Distribution ([.underline]##D##istribution)
+
+To see how the remaining quantity of a lot is distributed within the hospital, highlight the lot in the *Lot table* and click the *[.underline]##D##istribution* button in the *Buttons panel*. The *_Lot Distribution_* window is shown:
+
+image:image279.png[Lot Distribution]
+
+The window lists, for the selected lot, the remaining quantity in the main store and in each ward holding the lot, with the overall total shown below the table.
+
 <<<
 
 [#laboratory]
@@ -1451,7 +1508,7 @@ The following [.underline]##filter options## are available at the *Upper panel* 
 * *Date From* and *Date To*: dates selectors used to select a period
 * *[Month]* selector (e.g. 'December'): to quickly select one month in *Date From* and *Date To* field
 * *[year]* selector (e.g. '2022'): to quickly select a year in *Date From* and *Date To* field
-* *[Patient]* selector: to filter bills for a patient within the specified *Date From* and *Date To* period
+* *Find Patient* button: to filter bills for a patient within the specified *Date From* and *Date To* period
 
 The following [.underline]##functions## are accessible from the *Buttons panel* of the *_Patient Bills Management_* window:
 
@@ -1942,6 +1999,8 @@ Patient selection can be accomplished by specifying a specific value for the fie
 ** *Male*
 ** *Female*
 
+* *Administrative issues.* Tick *Only patients with open issues* to list only the patients with an open administrative issue (see 8.4.6 Administrative Issues)
+
 * *Search Key* Any character string entered is matched against the patient's name and address.
 A complete string or only some characters can be entered, and the system will show all the patients matching the string. For example, entering, “isabe”, will result in all patients who have “isabe” in their name being selected and displayed; so both "Glennis Isabelle" and "Isaiah Isabelle" are shown.
 
@@ -2095,6 +2154,21 @@ Consent from a patient is needed regardless of the procedure, whether it's a phy
 - Consent to treatment: consent to treatment means a person must give permission before they receive any type of medical treatment, test or examination. This field is mandatory.
 - Consent to additional services - consent to additional services means that the person consents to the use of the registered data for additional services, such as communications, mails, calls, follow ups reminders, digital services, etc. This field is NOT mandatory, but one hospital may decide to introduce it in its paper forms.
 
+==== 8.4.6 Administrative Issues
+The *_Administrative issues_* panel of the patient form lists the issues the administration has raised on the patient and that have to be solved before the patient is served again: a missing document, an identity still to be verified, an open dispute. Each issue carries its reason and the date it was opened; while at least one issue is open the panel is bordered in red.
+
+image:OH-patient_administrative_issues.png[Administrative issues]
+
+Press *Open issue* and write the reason to raise a new issue; select an issue and press *Resolve issue* once it has been sorted out. A reason too long for the panel is cut: select the issue and press *See details* to read it in full. Several issues can be open at the same time, and resolving one does not affect the others. The changes are saved together with the patient. Resolved issues are kept on record with the date they were closed, so that the history of the patient's issues can be traced.
+
+Whenever a patient with open issues is selected to start a service - an admission, an OPD registration, a laboratory exam, a bill, a therapy or an examination - a warning lists the reasons and asks whether to go on: *Cancel* gives up the operation, *Continue anyway* carries on with it. The warning is only a signal: it never prevents the operation, and any user allowed to edit a patient's record can open or resolve an issue.
+
+In the *_Patient Browser_* window the patients with open issues are shown in red, and the *Only patients with open issues* filter lists them alone.
+
+image:OH-patient_administrative_issues_list.png[Patients with open administrative issues,width=600,height=268]
+
+The panel is meant for what the system cannot tell by itself. An outstanding balance, for instance, is already visible from the patient's bills and does not need an issue.
+
 === 8.5 Admission Functions ([.underline]##A##dmission)
 
 The admission functions include the managing of patient admission, including surgery, delivery, and discharge.
@@ -2154,9 +2228,11 @@ There are two ways to access the module. In the *_Patient Browser_* window, high
 and click *E[.underline]##x##amination.* Or in the *_New Admission_* or *_Edit Admission Record_* window,
 click the *E[.underline]##x##amination* button. The following window is shown:
 
-image:image94.png[Patioent examination,width=642,height=310]
+image:image94.png[Patient examination,width=642,height=470]
 
-The window is divided into two areas: The panel on the left is where new information is entered and the area where the examination history is displayed is on the right.
+The name of the patient is shown at the top of the window.
+
+The window is divided into two areas: the upper panel is where new information is entered and the lower table displays the examination history.
 
 Enter the following information:
 
@@ -2436,6 +2512,12 @@ Next, the following data to be used for the image is prompted for (or the multi-
 * *Description*: the description to be used.
 
 image:image243.png[Image information,width=282,height=200]
+
+If the patient already has one or more image series, a window is then shown to choose where to load the file: either into a *New series* or into one of the existing series. The series currently selected in the thumbnails (if any) is preselected.
+
+image:image243b.png[Select series,width=300,height=150]
+
+Choosing an existing series adds the image to that series instead of creating a new one.
 
 *[.underline]#N.B.#* There is no *Edit Image*, so if a mistake is made, delete the image file (*Delete Image*) and then reload it (*Load Image*) again.
 
@@ -3505,7 +3587,9 @@ By pressing the *[.underline]##E##dit* button, the *_Edit List_* window is shown
 
 image:image181.png[Edit List]
 
-In editing mode, any of the data related to the list can be changed.
+In editing mode, any of the data related to the list can be changed, except the *Currency*.
+
+NOTE: The *Currency* is no longer entered manually: all price lists share the hospital's global currency (defined in the Hospital information). The field is shown read-only for reference.
 
 The lists defined are used in the Accounting module (see
 <<insert-a-new-bill,Insert a new bill>> in this document).
@@ -3719,6 +3803,6 @@ TIP: Scheduling a visit can also be done in the *Therapy Management* module; see
 
 == 14 License
 
-image:by-sa.png[bysa,width=88,height=31,link="https://creativecommons.org/licenses/by-sa/4.0/"] [.small]#Informatici Senza Frontiere Onlus, 2022#
-pass:[<br>][.small]#User's Guide, &#169; 2023 by https://www.informaticisenzafrontiere.org/[Informatici Senza Frontiere Onlus]#
+image:by-sa.png[bysa,width=88,height=31,link="https://creativecommons.org/licenses/by-sa/4.0/"] [.small]#Informatici Senza Frontiere Onlus, 2026#
+pass:[<br>][.small]#User’s Guide, &#169; 2026 by https://www.informaticisenzafrontiere.org/[Informatici Senza Frontiere Onlus]#
 pass:[<br>][.small]#Policies is made available under a https://creativecommons.org/licenses/by-sa/4.0//[Creative Commons Attribution-ShareAlike 4.0] International License: https://creativecommons.org/licenses/by-sa/4.0//.#
