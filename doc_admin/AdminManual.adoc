@@ -2649,14 +2649,21 @@ DELETE /patients/{code}/personal-data
 
 === 9.4 What is anonymized
 
-The following personal fields are overwritten with sentinel values:
+The following personal data is overwritten:
 
-* first name, last name, mother's name and father's name -> `ANONYMIZED`;
-* address, city and telephone -> empty;
-* tax code -> `DELETED`;
+* first name, last name, mother's name, father's name, next of kin, address, city, telephone and tax code ->
+`ANONYMIZED`;
+* marital status and profession -> _Unknown_;
+* the patient name copied into the bills and the laboratory exams -> `ANONYMIZED`;
+* the SMS reminders of visits and therapies: the ones not sent yet are deleted, the sent ones lose the telephone number;
 * the patient profile photo and every linked DICOM series are removed.
 
-The record is flagged as anonymized (`PAT_ANONYMIZED`), which makes the personal fields read-only in the client.
+The record is flagged as anonymized (`PAT_ANONYMIZED`). From then on the personal data cannot be changed, no SMS
+reminder is scheduled for the patient and the patient cannot be merged with another one.
+
+NOTE: The notes are free text and may hold clinical information, so they are not changed: review by hand the notes of the
+patient, of the admissions, OPD visits, laboratory exams, visits, therapies, examinations and anamnesis, and the reasons
+of the administrative issues. The records that were merged into the patient before (marked as deleted) keep their data.
 
 === 9.5 What is preserved
 
